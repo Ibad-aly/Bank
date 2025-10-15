@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Bank Homepage Replica</title>
+  <style>
+    /* Reset some basics */
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      color: #4b2a18;
+      background: #fff;
+      line-height: 1.5;
+    }
+    a {
+      color: #a2390d;
+      text-decoration: none;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+
+    /* Hero Section */
+    .hero {
+      background-color: #a2390d;
+      color: white;
+      padding: 40px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+    .hero-text {
+      max-width: 600px;
+    }
+    .hero-text h1 {
+      font-size: 28px;
+      font-weight: 700;
+      margin-bottom: 20px;
+      line-height: 1.2;
+    }
+    .hero-text p {
+      font-size: 14px;
+      margin-bottom: 30px;
+      max-width: 550px;
+      color: #f0d4c1;
+    }
+    .btn-primary {
+      background-color: #5a1b01;
+      color: white;
+      padding: 10px 25px;
+      border: none;
+      border-radius: 20px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 14px;
+      letter-spacing: 0.5px;
+      transition: background-color 0.3s ease;
+    }
+    .btn-primary:hover {
+      background-color: #7a2e02;
+    }
+    .hero-img img {
+      max-width: 300px;
+      width: 100%;
+      height: auto;
+      border-radius: 15px;
+    }
+
+    /* Banking Solutions Section */
+    .banking-solutions {
+      padding: 40px 20px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .banking-solutions h2 {
+      color: #a2390d;
+      font-weight: 700;
+      margin-bottom: 30px;
+      font-size: 22px;
+    }
+    .solutions-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+    }
+    .solution-card {
+      border: 1px solid #a2390d;
+      border-radius: 8px;
+      padding: 20px;
+      box-shadow: 0 0 6px rgba(162,57,13,0.15);
+      background: #fff;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .solution-card h3 {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: #a2390d;
+    }
+    .solution-card p {
+      font-size: 13px;
+      margin-bottom: 20px;
+      color: #4b2a18;
+      flex-grow: 1;
+    }
+    .solution-card .btn-secondary {
+      font-size: 12px;
+      color: #a2390d;
+      border: 1.5px solid #a2390d;
+      padding: 6px 12px;
+      border-radius: 18px;
+      font-weight: 600;
+      width: max-content;
+      cursor: pointer;
+      background: none;
+      align-self: flex-start;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+    .solution-card .btn-secondary:hover {
+      background-color: #a2390d;
+      color: white;
+    }
+
+    /* App Section */
+    .app-section {
+      max-width: 1100px;
+      margin: 60px auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 40px;
+      padding: 0 20px 40px;
+      align-items: center;
+    }
+    .app-text {
+      flex: 1 1 400px;
+      color: #4b2a18;
+    }
+    .app-text h2 {
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 15px;
+      color: #a2390d;
+    }
+    .app-text p {
+      font-size: 14px;
+      margin-bottom: 25px;
+    }
+    .app-text ul {
+      padding-left: 20px;
+      margin-bottom: 25px;
+      font-size: 14px;
+      color: #4b2a18;
+    }
+    .app-text ul li {
+      margin-bottom: 8px;
+    }
+    .btn-outline {
+      border: 1.5px solid #a2390d;
+      background: none;
+      padding: 10px 22px;
+      border-radius: 20px;
+      font-weight: 600;
+      color: #a2390d;
+      cursor: pointer;
+      transition: background-color 0.3s ease, color 0.3s ease;
+      font-size: 14px;
+      width: max-content;
+    }
+    .btn-outline:hover {
+      background-color: #a2390d;
+      color: white;
+    }
+    .app-img {
+      flex: 0 1 280px;
+    }
+    .app-img img {
+      max-width: 100%;
+      border-radius: 15px;
+      box-shadow: 0 0 10px rgba(162,57,13,0.3);
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .hero {
+        flex-direction: column;
+        text-align: center;
+      }
+      .hero-text, .hero-img {
+        max-width: 100%;
+      }
+      .app-section {
+        flex-direction: column;
+        text-align: center;
+      }
+      .app-text {
+        flex-basis: 100%;
+      }
+      .app-img {
+        margin: 0 auto;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-text">
+      <h1>Pakistan's Best Bank for Digital Banking</h1>
+      <p>
+        More financial freedom with Pakistan’s best digital banking experience. Save and grow your wealth. 
+        Through deposits, mutual funds, stocks and government securities. Finance your dream home, car, business or agricultural needs with ease.
+        Access our award-winning Alfa app, country’s largest digital network of 2617 ATMs, 13K+ branches powered by our technology suite. Choose the Bank Alfalah way: convenient banking designed around you, beyond banking, relationships, products or processes.
+        Discover seamless, digital banking solutions across all international markets where we serve including America & beyond. Bank Alfalah is where ambition finds direction and your future finds its way forward.
+      </p>
+      <button class="btn-primary">Open Account</button>
+    </div>
+    <div class="hero-img">
+      <img src="https://prodbaf.blob.core.windows.net/media/hero-slider-images/Main-Banner-Conventional-26_Sep_2025.gif" alt="Mobile Phones" />
+    </div>
+  </section>
+
+  <!-- Banking Solutions -->
+  <section class="banking-solutions">
+    <h2>Banking Solutions</h2>
+    <div class="solutions-grid">
+      <div class="solution-card">
+        <h3>Accounts, Alfa & Debit Cards</h3>
+        <p>Open an account to unlock Pakistan's leading digital banking experience and get free Alfa and Debit Cards.</p>
+        <button class="btn-secondary">Learn More ></button>
+      </div>
+      <div class="solution-card">
+        <h3>Credit Cards</h3>
+        <p>Best-in-class Credit Cards from Bank Alfalah with flexible repayment options, rewards and insurance.</p>
+        <button class="btn-secondary">Learn More ></button>
+      </div>
+      <div class="solution-card">
+        <h3>Personal Loan</h3>
+        <p>Instant funds, quick & easy!</p>
+        <button class="btn-secondary">Learn More ></button>
+      </div>
+      <div class="solution-card">
+        <h3>Car Finance</h3>
+        <p>Buy your dream car on easy financing plans.</p>
+        <button class="btn-secondary">Learn More ></button>
+      </div>
+      <div class="solution-card">
+        <h3>Home Finance</h3>
+        <p>Buy or renovate your home with our flexible home financing.</p>
+        <button class="btn-secondary">Learn More ></button>
+      </div>
+      <div class="solution-card">
+        <h3>Wealth Management</h3>
+        <p>Invest in funds, mutuals, T-Bills & Sukuks with Bank Alfalah's professional advisory services.</p>
+        <button class="btn-secondary">Learn More ></button>
+      </div>
+      <div class="solution-card">
+        <h3>Alfa Mall</h3>
+        <p>Access amazing discounts and exclusive offers on the Alfa Mall platform.</p>
+        <button class="btn-secondary">Shop Now ></button>
+      </div>
+      <div class="solution-card">
+        <h3>Roshan Digital Account</h3>
+        <p>Non-resident Pakistanis can now open Bank Alfalah’s Roshan Digital Account and enjoy all banking services seamlessly.</p>
+        <button class="btn-secondary">Learn More ></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Alfa App Section -->
+  <section class="app-section">
+    <div class="app-text">
+      <h2>Bank Smarter with the Alfa App</h2>
+      <p>Your all in one digital banking lifestyle app. Make digital transactions, investments, or apply for cards anytime, anywhere. With instant financing and secure access to a full suite of services, Alfa puts complete banking convenience in your hands.</p>
+      <ul>
+        <li>Invest digitally in mutual funds and term deposits with just a few taps.</li>
+        <li>Apply instantly for debit and credit cards without visiting a branch.</li>
+        <li>Get real-time financing solutions for quick and convenient access to funds.</li>
+        <li>Manage all your banking needs (instant money transfers via Raast & bill payments to 4,000+ billers) in one app, built for simplicity and control.</li>
+      </ul>
+      <button class="btn-outline">Learn More ></button>
+    </div>
+    <div class="app-img">
+      <img src="https://prodbaf.blob.core.windows.net/media/account-promo-img/Card-Issuance-3.gif" alt="Alfa App Screen" />
+    </div>
+  </section>
+
+</body>
+</html>
